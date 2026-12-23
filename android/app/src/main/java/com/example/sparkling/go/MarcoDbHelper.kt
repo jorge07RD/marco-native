@@ -14,7 +14,7 @@ import android.database.sqlite.SQLiteOpenHelper
 // A diferencia del original, acá sí hay UNIQUE reales en `registros.fecha` y
 // `progreso_habitos(registro_id, habito_id)` — el backend solo confiaba en
 // lógica de aplicación para evitar duplicados ahí.
-class MarcoDbHelper(context: Context) : SQLiteOpenHelper(context, "marco.db", null, 3) {
+class MarcoDbHelper(context: Context) : SQLiteOpenHelper(context, "marco.db", null, 4) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             """
@@ -55,6 +55,10 @@ class MarcoDbHelper(context: Context) : SQLiteOpenHelper(context, "marco.db", nu
                 activo INTEGER NOT NULL DEFAULT 1,
                 oculto INTEGER NOT NULL DEFAULT 0,
                 marcado_por_defecto INTEGER NOT NULL DEFAULT 0,
+                toma_unidad TEXT,
+                toma_cantidad REAL,
+                toma_desde TEXT,
+                toma_hasta TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT
             )
@@ -95,6 +99,26 @@ class MarcoDbHelper(context: Context) : SQLiteOpenHelper(context, "marco.db", nu
         }
         if (oldVersion < 3) {
             db.execSQL("ALTER TABLE habitos ADD COLUMN marcado_por_defecto INTEGER NOT NULL DEFAULT 0")
+        }
+        if (oldVersion < 4) {
+            // Reparto de la meta en tomas para el widget (ver TomasLogica.kt).
+            // NULL = valor por defecto según la unidad del hábito.
+            //
+            // El widget y la app abren la base cada uno por su lado, y tras
+            // actualizar pueden llegar aquí a la vez: el segundo en entrar se
+            // encuentra las columnas ya puestas.
+            val existentes = db.rawQuery("PRAGMA table_info(habitos)", null).use { c ->
+                val nombre = c.getColumnIndexOrThrow("name")
+                generateSequence { if (c.moveToNext()) c.getString(nombre) else null }.toSet()
+            }
+            for ((columna, tipo) in listOf(
+                "toma_unidad" to "TEXT",
+                "toma_cantidad" to "REAL",
+                "toma_desde" to "TEXT",
+                "toma_hasta" to "TEXT",
+            )) {
+                if (columna !in existentes) db.execSQL("ALTER TABLE habitos ADD COLUMN $columna $tipo")
+            }
         }
     }
 }

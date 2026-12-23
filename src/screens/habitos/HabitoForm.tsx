@@ -3,8 +3,12 @@ import { useCallback, useState } from '@lynx-js/react'
 import { createHabito, updateHabito } from '../../api/marco'
 import type { Categoria, Habito, HabitoCreate } from '../../api/types'
 import { ColorPicker } from '../../components/ColorPicker'
+import { HoraPickerSheet } from '../../components/HoraPickerSheet'
 import { Switch } from '../../components/Switch'
+import { useModalHost } from '../../components/useModalHost'
 import { INPUT_TEXT_COLOR } from '../../lib/colors'
+import { formatNumero } from '../../lib/formato'
+import { TOMA_DESDE, TOMA_HASTA, describirTomas, horarioValido, parseCantidad, tomaPorDefecto } from '../../lib/tomas'
 import './HabitoForm.css'
 
 const DIAS_SEMANA: { letra: string; label: string }[] = [
@@ -47,12 +51,51 @@ export function HabitoForm({ categorias, initial, onCancel, onSaved }: HabitoFor
   const [activo, setActivo] = useState(initial ? initial.activo !== 0 : true)
   const [oculto, setOculto] = useState(initial ? initial.oculto === 1 : false)
   const [marcadoPorDefecto, setMarcadoPorDefecto] = useState(initial ? initial.marcado_por_defecto === 1 : false)
+  const [tomaUnidad, setTomaUnidad] = useState(initial?.toma_unidad ?? '')
+  const [tomaCantidad, setTomaCantidad] = useState(
+    initial?.toma_cantidad ? formatNumero(initial.toma_cantidad, 4) : '',
+  )
+  const [tomaDesde, setTomaDesde] = useState(initial?.toma_desde ?? TOMA_DESDE)
+  const [tomaHasta, setTomaHasta] = useState(initial?.toma_hasta ?? TOMA_HASTA)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
 
   const toggleDia = useCallback((letra: string) => {
     setDias((prev) => (prev.includes(letra) ? prev.filter((d) => d !== letra) : [...prev, letra]))
   }, [])
+
+  const modalHost = useModalHost()
+  const elegirHora = (titulo: string, actual: string, guardar: (hora: string) => void) => {
+    modalHost.open(
+      <HoraPickerSheet
+        inicial={actual}
+        existentes={[]}
+        titulo={titulo}
+        accion="Elegir"
+        onCancel={modalHost.close}
+        onAdd={(hora) => {
+          modalHost.close()
+          guardar(hora)
+        }}
+      />,
+    )
+  }
+
+  // Lo que hará el widget con lo escrito hasta ahora. En blanco se usan los
+  // valores por defecto, que también son el placeholder de cada campo.
+  const metaActual = parseCantidad(metaDiaria)
+  const porDefecto = tomaPorDefecto(unidadMedida, metaActual ?? 1)
+  const resumenTomas =
+    metaActual && unidadMedida.trim() && horarioValido(tomaDesde, tomaHasta)
+      ? describirTomas(
+          metaActual,
+          unidadMedida.trim(),
+          tomaUnidad.trim() || porDefecto.unidad,
+          parseCantidad(tomaCantidad) ?? porDefecto.cantidad,
+          tomaDesde,
+          tomaHasta,
+        )
+      : null
 
   // Nota: el <input> de esta app NO es el de Lynx, es el componente propio
   // LynxInputComponent.kt del shell Android, y ahí `value` está expuesto como
@@ -66,6 +109,14 @@ export function HabitoForm({ categorias, initial, onCancel, onSaved }: HabitoFor
     const metaNum = Number(metaDiaria)
     if (!nombre.trim() || !unidadMedida.trim() || !categoriaId || dias.length === 0 || !metaNum || metaNum <= 0) {
       setError('Completa nombre, unidad, meta diaria (> 0), categoría y al menos un día.')
+      return
+    }
+    if (tomaCantidad.trim() && parseCantidad(tomaCantidad) === null) {
+      setError('La cantidad de cada toma tiene que ser un número mayor que 0.')
+      return
+    }
+    if (!horarioValido(tomaDesde, tomaHasta)) {
+      setError('El horario de las tomas tiene que terminar después de empezar.')
       return
     }
     setError(null)
@@ -82,6 +133,10 @@ export function HabitoForm({ categorias, initial, onCancel, onSaved }: HabitoFor
       activo: activo ? 1 : 0,
       oculto: oculto ? 1 : 0,
       marcado_por_defecto: marcadoPorDefecto ? 1 : 0,
+      toma_unidad: tomaUnidad.trim() || null,
+      toma_cantidad: parseCantidad(tomaCantidad),
+      toma_desde: tomaDesde,
+      toma_hasta: tomaHasta,
     }
 
     const request = initial ? updateHabito(initial.id, payload) : createHabito(payload)
@@ -100,6 +155,10 @@ export function HabitoForm({ categorias, initial, onCancel, onSaved }: HabitoFor
     activo,
     oculto,
     marcadoPorDefecto,
+    tomaUnidad,
+    tomaCantidad,
+    tomaDesde,
+    tomaHasta,
     initial,
     onSaved,
   ])
@@ -199,6 +258,43 @@ export function HabitoForm({ categorias, initial, onCancel, onSaved }: HabitoFor
         <text className="HabitoFormLabel">Marcado por defecto</text>
         <Switch on={marcadoPorDefecto} />
       </view>
+
+      <text className="HabitoFormSeccion">Widget de tomas</text>
+      <text className="HabitoFormAyuda">
+        Reparte la meta en partes iguales y súmalas con un toque desde la pantalla de inicio.
+      </text>
+
+      <text className="HabitoFormLabel">Nombre de cada toma</text>
+      <input
+        text-color={INPUT_TEXT_COLOR}
+        id="habito-form-toma-unidad"
+        className="HabitoFormInput"
+        value={tomaUnidad}
+        placeholder={porDefecto.unidad}
+        bindinput={(e) => setTomaUnidad(e.detail.value)}
+      />
+
+      <text className="HabitoFormLabel">
+        {unidadMedida.trim() ? `Cantidad por toma (${unidadMedida.trim()})` : 'Cantidad por toma'}
+      </text>
+      <input
+        text-color={INPUT_TEXT_COLOR}
+        id="habito-form-toma-cantidad"
+        className="HabitoFormInput"
+        value={tomaCantidad}
+        placeholder={formatNumero(porDefecto.cantidad)}
+        bindinput={(e) => setTomaCantidad(e.detail.value)}
+      />
+
+      <view className="ActivoRow" bindtap={() => elegirHora('Primera hora', tomaDesde, setTomaDesde)}>
+        <text className="HabitoFormLabel">Desde</text>
+        <text className="HabitoFormHora">{tomaDesde}</text>
+      </view>
+      <view className="ActivoRow" bindtap={() => elegirHora('Última hora', tomaHasta, setTomaHasta)}>
+        <text className="HabitoFormLabel">Hasta</text>
+        <text className="HabitoFormHora">{tomaHasta}</text>
+      </view>
+      {resumenTomas ? <text className="HabitoFormAyuda">{resumenTomas}</text> : null}
 
       {error ? <text className="HabitoFormError">{error}</text> : null}
 

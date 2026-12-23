@@ -12,6 +12,7 @@ import {
   updateUsuarioActual,
 } from '../api/marco'
 import type { UsuarioResponse, UsuarioUpdate } from '../api/types'
+import { cargarApertura } from '../native/apertura'
 import { AuthContext, type AuthContextValue, type AuthStatus } from './authContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -28,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return
         }
         const perfil = await getUsuarioActual()
+        await cargarApertura()
         if (!cancelled) {
           setUser(perfil)
           setStatus('ready')

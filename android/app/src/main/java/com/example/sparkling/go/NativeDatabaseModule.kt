@@ -9,11 +9,13 @@ import android.provider.MediaStore
 import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 import com.lynx.react.bridge.Callback
+import com.lynx.react.bridge.JavaOnlyArray
 import com.lynx.tasm.behavior.LynxContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import java.lang.ref.WeakReference
 
 // Puente genérico hacia SQLite: dos métodos (query/execute), toda la lógica
 // de negocio (qué hábitos tocan hoy, agregaciones de calendario/análisis)
@@ -22,6 +24,21 @@ class NativeDatabaseModule(context: Context) : LynxModule(context) {
     private fun androidContext(): Context = (mContext as LynxContext).getContext()
 
     private val dbHelper: MarcoDbHelper by lazy { MarcoDbHelper(androidContext()) }
+
+    init {
+        lynx = WeakReference(mContext as LynxContext)
+    }
+
+    companion object {
+        /** Lo escucha DashboardScreen para recargar el día. */
+        private const val EVENTO_CAMBIO = "marcoDatosCambiaron"
+        private var lynx: WeakReference<LynxContext>? = null
+
+        /** El widget escribió en la base: si la app está abierta, que recargue. */
+        fun avisarCambioExterno() {
+            lynx?.get()?.sendGlobalEvent(EVENTO_CAMBIO, JavaOnlyArray())
+        }
+    }
 
     // El callback SIEMPRE se tiene que invocar, pase lo que pase: del lado JS
     // esto es una promesa que solo resuelve aquí (ver src/db/native.ts), así
@@ -65,9 +82,18 @@ class NativeDatabaseModule(context: Context) : LynxModule(context) {
                 if (it.moveToFirst()) it.getInt(0) else 0
             }
             callback.invoke(JSONObject().put("insertId", insertId).put("rowsAffected", rowsAffected).toString())
+            Widgets.datosCambiados(androidContext())
         } catch (e: Exception) {
             fallo(callback, e)
         }
+    }
+
+    /** Día con el que se abrió la app desde un widget ("2026-12-20"), o "" si se
+     *  abrió normal. Se entrega una sola vez. */
+    @LynxMethod
+    fun tomarFechaInicial(callback: Callback) {
+        callback.invoke(SplashActivity.fechaInicial ?: "")
+        SplashActivity.fechaInicial = null
     }
 
     @LynxMethod

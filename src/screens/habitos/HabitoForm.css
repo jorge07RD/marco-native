@@ -113,6 +113,25 @@
   border-radius: 12px;
 }
 
+.HabitoFormSeccion {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 28px;
+}
+
+.HabitoFormAyuda {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+}
+
+.HabitoFormHora {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
 .HabitoFormError {
   color: var(--color-progreso-1-text);
   font-size: 13px;

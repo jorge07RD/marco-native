@@ -25,6 +25,8 @@ function dos(n: number): string {
 export function HoraPickerSheet({
   inicial,
   existentes,
+  titulo = 'Añadir hora',
+  accion = 'Añadir',
   onCancel,
   onAdd,
 }: {
@@ -32,6 +34,9 @@ export function HoraPickerSheet({
   inicial: string
   /** Horas ya elegidas: si la del selector es una de ellas, no se puede añadir. */
   existentes: string[]
+  titulo?: string
+  /** Verbo del botón principal, que lleva la hora detrás: "Añadir 08:00". */
+  accion?: string
   onCancel: () => void
   onAdd: (hora: string) => void
 }) {
@@ -61,7 +66,7 @@ export function HoraPickerSheet({
     <view className="HoraSheetOverlay" bindtap={handleFondo}>
       <view className="HoraSheet" catchtap={() => undefined}>
         <view className="HoraSheetAsa" />
-        <text className="HoraSheetTitulo">Añadir hora</text>
+        <text className="HoraSheetTitulo">{titulo}</text>
 
         <view className="HoraDisplay">
           <view
@@ -131,7 +136,7 @@ export function HoraPickerSheet({
             }}
           >
             <text className={`HoraBotonText HoraBotonText--primario ${repetida ? 'HoraBotonText--off' : ''}`}>
-              {repetida ? 'Ya está en la lista' : `Añadir ${valor}`}
+              {repetida ? 'Ya está en la lista' : `${accion} ${valor}`}
             </text>
           </view>
         </view>

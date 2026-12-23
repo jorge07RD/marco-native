@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_tomas_nombre">Potes de agua</string>
+    <string name="widget_tomas_descripcion">Suma cada pote con un toque y mira si vas al ritmo del día.</string>
+    <string name="widget_tomas_deshacer">Deshacer</string>
+    <string name="widget_tomas_vacio">Toca para elegir un hábito</string>
+    <string name="tomas_config_titulo">¿Qué hábito muestra?</string>
+    <string name="tomas_config_ayuda">La meta, el horario y la medida de cada toma se cambian al editar el hábito en Marco.</string>
+    <string name="tomas_config_sin_habitos">Todavía no hay hábitos visibles. Crea uno en Marco y vuelve a poner el widget.</string>
+
+    <color name="widget_fondo">#1A70E5</color>
+    <color name="widget_boton_texto">#1A70E5</color>
+    <color name="widget_texto_secundario">#FFFFFF</color>
+    <dimen name="widget_radio">24dp</dimen>
+
+    <!-- Los textos van en dp y no en sp: TomasPlano calcula las posiciones con
+         estas medidas y el widget no puede crecer si la fuente es más grande. -->
+    <style name="WidgetTomas" />
+
+    <style name="WidgetTomas.Fondo">
+        <item name="android:background">@drawable/widget_fondo</item>
+    </style>
+
+    <style name="WidgetTomas.Texto">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">15dp</item>
+    </style>
+
+    <style name="WidgetTomas.Texto.Fuerte">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="WidgetTomas.Semana" parent="WidgetTomas.Texto">
+        <item name="android:textSize">13dp</item>
+        <item name="android:textColor">@color/widget_texto_secundario</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="TomasConfig" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tomas_config_fondo</item>
+        <item name="android:statusBarColor">@color/tomas_config_fondo</item>
+        <item name="android:navigationBarColor">@color/tomas_config_fondo</item>
+    </style>
+    <color name="tomas_config_fondo">#15131A</color>
+</resources>

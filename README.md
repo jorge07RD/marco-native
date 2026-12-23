@@ -51,6 +51,11 @@ Casi todas las apps de hábitos piden una cuenta, sincronizan con un servidor y 
   <img src="docs/screenshots/selector-hora.png" alt="Selector de hora propio en una hoja inferior" width="260">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/widgets.png" alt="Pantalla de inicio con los widgets «Potes de agua», con 2 de 4 potes y las barras de la semana, y «Hoy y ayer», con los cinco hábitos del día" width="260"><br>
+  <b>Widgets.</b> Sumar un pote o marcar un hábito sin abrir la app.
+</p>
+
 ## Qué puedes hacer
 
 | | Función | Detalle |
@@ -60,6 +65,8 @@ Casi todas las apps de hábitos piden una cuenta, sincronizan con un servidor y 
 | **Calendario** | Ver el mes | Cada día pintado según su cumplimiento, con filtro por hábito. Tocar un día abre su Progreso |
 | **Análisis** | Entender cómo vas | 7, 14 o 30 días, un mes o un año. Comparación con el periodo anterior, línea diaria, ranking y seis gráficas más, todas ampliables |
 | **Recordatorios** | Avisos a tu hora | Una o varias horas al día, elegidas con un selector propio. Sobreviven a un reinicio del teléfono |
+| **Widget «Potes de agua»** | Sumar sin abrir la app | Un vaso que se llena con cada toma ("3 de 5 potes") y cambia de azul a rojo si te atrasas. Meta, horario, nombre y cantidad de cada toma se eligen en el formulario del hábito |
+| **Widget «Hoy y ayer»** | Marcar sin abrir la app | Los hábitos del día, o los de ayer, con el mismo anillo que Progreso. Avisa de los días que quedaron sin anotar y abre la app en el más antiguo |
 | **Backups** | Copias en Descargas | Exporta toda la base a un JSON y restáurala cuando quieras |
 | **Logro** | Día completo | Una animación cuando terminas todos los hábitos del día |
 
@@ -87,7 +94,7 @@ flowchart LR
     A --> D --> F
 ```
 
-La interfaz está escrita en **React sobre [Lynx](https://lynxjs.org/)** y va empaquetada en un shell nativo de Android con [Sparkling](https://tiktok.github.io/sparkling/), así que se instala como cualquier app, sin LynxExplorer. Toda la lógica vive en TypeScript (`src/api/`). Kotlin solo se encarga de lo que exige Android: ejecutar las consultas SQLite, programar las alarmas y escribir en Descargas.
+La interfaz está escrita en **React sobre [Lynx](https://lynxjs.org/)** y va empaquetada en un shell nativo de Android con [Sparkling](https://tiktok.github.io/sparkling/), así que se instala como cualquier app, sin LynxExplorer. Toda la lógica vive en TypeScript (`src/api/`). Kotlin solo se encarga de lo que exige Android: ejecutar las consultas SQLite, programar las alarmas, escribir en Descargas y el widget, que funciona con la app cerrada y usa la misma base.
 
 ## Descargar
 
@@ -175,6 +182,7 @@ Instala una copia aparte de la app (`com.example.sparkling.go.demo`) con el perf
 - **Solo Android.** La carpeta `ios/` es la del scaffold de Sparkling y no está configurada.
 - El paquete sigue siendo el del scaffold (`com.example.sparkling.go`).
 - Si no concedes el permiso de alarmas exactas, Android puede retrasar los recordatorios.
+- Los widgets se han probado en un emulador con Android 14; todavía no en teléfonos reales.
 - Probada por ahora en un solo modelo de teléfono. Los informes de otros dispositivos son bienvenidos.
 
 ## Estructura
@@ -192,6 +200,14 @@ android/app/src/main/java/com/example/sparkling/go/
   MarcoDbHelper.kt         esquema SQLite
   NativeDatabaseModule.kt  ejecuta las consultas
   ReminderScheduler.kt     alarmas diarias (una por hora elegida)
+  Widgets.kt               lo común a los widgets: repintado, alarmas y tamaños
+  RegistroDiario.kt        reglas del registro de un día, compartidas con la app
+  HoyWidget.kt             widget "Hoy y ayer" (con HoyLogica, HoyRepositorio y HoyWidgetVista)
+  TomasWidget.kt           widget de tomas: toques y configuración
+  TomasLogica.kt           ritmo, atraso, color y textos (sin Android)
+  TomasPlano.kt            dónde va cada pieza según el tamaño (sin Android)
+  TomasWidgetVista.kt      dibuja el widget
+  TomasRepositorio.kt      lee y escribe las tomas en SQLite
   LynxInputComponent.kt    componente <input> propio
 branding/         logotipo
 scripts/          datos de ejemplo, app demo y lockup

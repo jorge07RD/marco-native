@@ -8,7 +8,7 @@ y el Calendario tengan algo que enseñar. Nada sale de un teléfono real.
 Uso:
     python3 scripts/datos-demo.py marco.db
 
-El esquema es el de MarcoDbHelper.kt (versión 3). Si cambia, hay que tocarlo
+El esquema es el de MarcoDbHelper.kt (versión 4). Si cambia, hay que tocarlo
 aquí también.
 """
 
@@ -46,7 +46,8 @@ CREATE TABLE habitos (
     categoria_id INTEGER NOT NULL REFERENCES categorias(id), usuario_id INTEGER NOT NULL DEFAULT 1,
     unidad_medida TEXT NOT NULL, meta_diaria REAL NOT NULL, dias TEXT NOT NULL, color TEXT NOT NULL,
     activo INTEGER NOT NULL DEFAULT 1, oculto INTEGER NOT NULL DEFAULT 0,
-    marcado_por_defecto INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT);
+    marcado_por_defecto INTEGER NOT NULL DEFAULT 0,
+    toma_unidad TEXT, toma_cantidad REAL, toma_desde TEXT, toma_hasta TEXT, created_at TEXT NOT NULL, updated_at TEXT);
 CREATE TABLE registros (
     id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER NOT NULL DEFAULT 1,
     fecha TEXT NOT NULL UNIQUE, notas TEXT, created_at TEXT NOT NULL, updated_at TEXT);
@@ -68,7 +69,7 @@ def main(ruta: str) -> None:
 
     db = sqlite3.connect(ruta)
     db.executescript(ESQUEMA)
-    db.execute("PRAGMA user_version = 3")
+    db.execute("PRAGMA user_version = 4")
     db.execute(
         "INSERT INTO perfil (id, nombre, notificaciones_activas, hora_recordatorio, created_at) "
         "VALUES (1, 'Ana', 1, '08:00,21:30', ?)",
