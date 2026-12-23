@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hoy_fondo">#15131A</color>
+    <color name="hoy_texto">#ECE8F2</color>
+    <color name="hoy_texto2">#A29DAC</color>
+    <color name="hoy_pista">#3A3546</color>
+    <color name="hoy_elegido">#2B1F3B</color>
+    <color name="hoy_elegido_texto">#D2B4F5</color>
+    <color name="hoy_aviso">#EBC673</color>
+    <color name="hoy_completo">#7FE0A8</color>
+    <color name="hoy_toque">#29ECE8F2</color>
+</resources>

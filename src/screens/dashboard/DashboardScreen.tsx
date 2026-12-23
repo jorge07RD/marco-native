@@ -3,6 +3,7 @@ import {
   runOnMainThread,
   useCallback,
   useEffect,
+  useLynxGlobalEventListener,
   useMainThreadRef,
   useMemo,
   useState,
@@ -201,6 +202,12 @@ export function DashboardScreen() {
   useEffect(() => {
     loadRegistro(fecha)
   }, [fecha, loadRegistro])
+
+  // El widget de la pantalla de inicio escribe en la base sin pasar por aquí
+  // (ver TomasWidget.kt) y avisa con este evento. Sin recargar, al volver a la
+  // app se vería el valor de antes.
+  const recargar = useCallback(() => loadRegistro(fecha), [fecha, loadRegistro])
+  useLynxGlobalEventListener('marcoDatosCambiaron', recargar)
 
   const habitosById = useMemo(() => {
     const map = new Map<number, Habito>()

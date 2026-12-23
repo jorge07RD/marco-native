@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget "Hoy y ayer". Las filas las añade HoyWidgetVista según el tamaño. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/WidgetTomas.Fondo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_hoy_fondo"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tab_hoy"
+            style="@style/WidgetHoy.Tab"
+            android:text="@string/widget_hoy_hoy" />
+
+        <TextView
+            android:id="@+id/tab_ayer"
+            style="@style/WidgetHoy.Tab"
+            android:text="@string/widget_hoy_ayer" />
+
+        <TextView
+            android:id="@+id/cuenta"
+            style="@style/WidgetTomas.Texto.Fuerte"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center_vertical|end"
+            android:paddingEnd="6dp"
+            android:textColor="@color/hoy_texto" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/vacio"
+        style="@style/WidgetTomas.Texto"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:maxLines="3"
+        android:text="@string/widget_hoy_vacio"
+        android:textColor="@color/hoy_texto2" />
+
+    <LinearLayout
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/pie"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/widget_hoy_toque"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/pie_texto"
+            style="@style/WidgetTomas.Texto.Fuerte"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:importantForAccessibility="no"
+            android:textColor="@color/hoy_aviso"
+            android:textSize="14dp" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_widget_ir" />
+    </LinearLayout>
+</LinearLayout>

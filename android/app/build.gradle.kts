@@ -46,8 +46,8 @@ android {
         applicationId = "com.example.sparkling.go"
         minSdk = 24
         targetSdk = 34
-        versionCode = 17
-        versionName = "1.16"
+        versionCode = 18
+        versionName = "1.17"
 
         // `-Pdemo` instala una copia aparte (otro paquete, otros datos) para
         // las capturas del README, sin tocar la app ni los datos reales.

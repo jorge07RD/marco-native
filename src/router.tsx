@@ -13,6 +13,7 @@
 import { MemoryRouter, Route, Routes } from 'react-router'
 
 import { AppLayout } from './components/AppLayout'
+import { rutaInicial } from './native/apertura'
 import { AjustesScreen } from './screens/ajustes/AjustesScreen'
 import { AnalyticsChartScreen } from './screens/analytics/AnalyticsChartScreen'
 import { CalendarioScreen } from './screens/calendario/CalendarioScreen'
@@ -21,7 +22,7 @@ import { HabitosScreen } from './screens/habitos/HabitosScreen'
 
 export function AppStack() {
   return (
-    <MemoryRouter initialEntries={['/dashboard']}>
+    <MemoryRouter initialEntries={[rutaInicial()]}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardScreen />} />

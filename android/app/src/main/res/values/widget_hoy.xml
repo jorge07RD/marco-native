@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hoy_nombre">Hoy y ayer</string>
+    <string name="widget_hoy_descripcion">Marca tus hábitos con un toque y ponte al día con los que quedaron sin anotar.</string>
+    <string name="widget_hoy_hoy">Hoy</string>
+    <string name="widget_hoy_ayer">Ayer</string>
+    <string name="widget_hoy_vacio">No hay hábitos para este día</string>
+
+    <!-- La variante oscura es la paleta de la app (:root en src/App.css). -->
+    <color name="hoy_fondo">#F5F3F0</color>
+    <color name="hoy_texto">#1A1420</color>
+    <color name="hoy_texto2">#655F70</color>
+    <color name="hoy_pista">#D9D3DE</color>
+    <color name="hoy_elegido">#E4D6F6</color>
+    <color name="hoy_elegido_texto">#5A2A91</color>
+    <color name="hoy_aviso">#8A5600</color>
+    <color name="hoy_completo">#1C7345</color>
+    <color name="hoy_toque">#1F1A1420</color>
+
+    <style name="WidgetHoy" />
+
+    <style name="WidgetHoy.Tab" parent="WidgetTomas.Texto.Fuerte">
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/hoy_texto2</item>
+    </style>
+</resources>

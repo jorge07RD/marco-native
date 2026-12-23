@@ -25,6 +25,12 @@ export interface Habito {
   activo: number
   oculto: number
   marcado_por_defecto: number
+  /** Reparto de la meta en tomas para el widget (ver src/lib/tomas.ts).
+   *  null = valor por defecto según la unidad. */
+  toma_unidad: string | null
+  toma_cantidad: number | null
+  toma_desde: string | null // "HH:MM"
+  toma_hasta: string | null
   created_at: string
   updated_at: string
 }
@@ -77,6 +83,10 @@ export interface HabitoCreate {
   activo?: number
   oculto?: number
   marcado_por_defecto?: number
+  toma_unidad?: string | null
+  toma_cantidad?: number | null
+  toma_desde?: string | null
+  toma_hasta?: string | null
 }
 
 export type HabitoUpdate = Partial<HabitoCreate>

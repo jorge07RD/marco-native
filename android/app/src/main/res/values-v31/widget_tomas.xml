@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_radio">@android:dimen/system_app_widget_background_radius</dimen>
+
+    <style name="WidgetTomas.Fondo">
+        <item name="android:background">@drawable/widget_fondo</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+</resources>

@@ -40,8 +40,9 @@ export async function createHabito(body: HabitoCreate): Promise<Habito> {
   const now = nowISO()
   const { insertId } = await execute(
     `INSERT INTO habitos
-       (nombre, descripcion, categoria_id, usuario_id, unidad_medida, meta_diaria, dias, color, activo, oculto, marcado_por_defecto, created_at)
-     VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (nombre, descripcion, categoria_id, usuario_id, unidad_medida, meta_diaria, dias, color, activo, oculto, marcado_por_defecto,
+        toma_unidad, toma_cantidad, toma_desde, toma_hasta, created_at)
+     VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       body.nombre,
       body.descripcion ?? null,
@@ -53,6 +54,10 @@ export async function createHabito(body: HabitoCreate): Promise<Habito> {
       activo,
       oculto,
       marcadoPorDefecto,
+      body.toma_unidad ?? null,
+      body.toma_cantidad ?? null,
+      body.toma_desde ?? null,
+      body.toma_hasta ?? null,
       now,
     ],
   )
@@ -84,6 +89,10 @@ export async function updateHabito(id: number, body: HabitoUpdate): Promise<Habi
     'activo',
     'oculto',
     'marcado_por_defecto',
+    'toma_unidad',
+    'toma_cantidad',
+    'toma_desde',
+    'toma_hasta',
   ]
   for (const campo of campos) {
     const valor = body[campo]

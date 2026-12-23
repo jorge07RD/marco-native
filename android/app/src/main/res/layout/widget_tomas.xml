@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget de tomas ("potes de agua"). Cada zona ocupa el widget entero y
+     TomasWidgetVista la coloca con padding según el tamaño (ver TomasPlano). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/WidgetTomas.Fondo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/ola_trasera"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <ImageView
+        android:id="@+id/ola_delantera"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:id="@+id/zona_encabezado"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/fila_titulo"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_widget_gota" />
+
+            <TextView
+                android:id="@+id/titulo"
+                style="@style/WidgetTomas.Texto"
+                android:layout_width="0dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:textColor="@color/widget_texto_secundario" />
+
+            <TextView
+                android:id="@+id/ritmo"
+                style="@style/WidgetTomas.Texto.Fuerte"
+                android:layout_marginStart="6dp"
+                android:fontFeatureSettings="tnum" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/numero"
+            style="@style/WidgetTomas.Texto"
+            android:layout_marginTop="6dp"
+            android:importantForAccessibility="no"
+            android:textSize="34dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/linea"
+            style="@style/WidgetTomas.Texto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="no"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/zona_resumen"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/resumen"
+            style="@style/WidgetTomas.Texto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:textColor="@color/widget_texto_secundario" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/zona_semana"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/dia1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num1"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra1"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num2"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra2"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num3"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra3"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num4"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra4"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num5"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra5"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num6"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra6"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/dia7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="yes"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/num7"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginBottom="4dp" android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/barra7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY" />
+
+                <TextView
+                    android:id="@+id/letra7"
+                    style="@style/WidgetTomas.Semana"
+                    android:layout_marginTop="6dp" android:textStyle="bold" />
+            </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/zona_deshacer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/deshacer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_boton_deshacer"
+            android:contentDescription="@string/widget_tomas_deshacer"
+            android:scaleType="center"
+            android:src="@drawable/ic_widget_deshacer" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/zona_sumar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/sumar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/widget_boton_sumar"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_widget_mas" />
+
+            <TextView
+                android:id="@+id/sumar_texto"
+                style="@style/WidgetTomas.Texto.Fuerte"
+                android:layout_marginStart="6dp"
+                android:importantForAccessibility="no"
+                android:textColor="@color/widget_boton_texto" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>
